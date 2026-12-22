@@ -1,30 +1,50 @@
-# Sales Forecasting with Python (Superstore Data)
+## Sales Forecasting with Python (Superstore Data)
+
+Monthly sales forecasting using a naive baseline, SARIMAX, and Prophet, evaluated with RMSE and MAPE.
 
 ## Objective
-Forecast monthly sales for a retail store and compare a statistical model against a simple baseline.
+Forecast monthly retail sales and test whether statistical models can beat a simple baseline, using standard forecast accuracy metrics.
 
 ## Data
-Superstore Sales dataset from Kaggle (9,994 transactions, 2014-2017), aggregated into 48 monthly sales values.
-Source: https://www.kaggle.com/datasets/vivek468/superstore-dataset-final
+- Superstore Sales dataset from Kaggle (9,994 transactions, 2014-2017)
+- Source: https://www.kaggle.com/datasets/vivek468/superstore-dataset-final
+- Transactions were aggregated into 48 monthly sales values.
 
 ## Method
-1. Cleaned the data with pandas: removed duplicates and converted dates.
-2. Aggregated daily orders into monthly sales.
-3. Split the data: first 42 months for training, last 6 months for testing.
-4. Built a naive baseline (next month = last month).
-5. Built a SARIMAX model with statsmodels (order=(1,1,1), seasonal_order=(1,1,0,12)).
-6. Evaluated both with RMSE and MAPE (scikit-learn).
+1. **Data cleaning (pandas):** removed duplicate rows and converted order dates to a proper date format.
+2. **Aggregation:** summed daily orders into total monthly sales.
+3. **Train/test split:** the first 42 months for training, the last 6 months for testing.
+4. **Baseline:** a naive forecast where each month equals the previous month's value.
+5. **SARIMAX (statsmodels):** seasonal ARIMA with order (1,1,1) and seasonal order (1,1,0,12).
+6. **Prophet:** trained with yearly seasonality enabled.
+7. **Evaluation:** RMSE and MAPE on the 6-month test set (scikit-learn).
 
 ## Results
+
 | Model | RMSE | MAPE |
 |---|---|---|
-| Baseline | 34,717 | 32.8% |
+| Baseline (last month's value) | 34,717 | 32.8% |
 | SARIMAX | 16,818 | 18.2% |
+| Prophet | 18,023 | 17.0% |
 
-SARIMAX reduced RMSE by about 52% and MAPE by about 14.6 percentage points versus the baseline.
+## Key Findings
+- Both models cut forecast error by roughly half compared with the baseline.
+- SARIMAX had the lowest RMSE, so it made fewer large misses.
+- Prophet had the lowest MAPE, so its average percentage error was slightly smaller.
+- Neither model is clearly better; the choice depends on whether large misses or average percentage error matter more.
 
 ## Limitations
-Only 48 months of data and a 6-month test set, so results are indicative, not definitive.
+- The dataset has only 48 months, and the test set is 6 months, so results are indicative, not definitive.
+- Model settings were not tuned extensively.
+- The data is a practice retail dataset, not live company data.
 
 ## Tools
-Python, pandas, NumPy, statsmodels, scikit-learn, Matplotlib
+Python, pandas, NumPy, statsmodels, Prophet, scikit-learn, Matplotlib, Google Colab
+
+## Repository Contents
+- `Sales_Forecasting_Superstore.ipynb`: full notebook with code, charts, and outputs
+
+## How to Run
+1. Download the dataset from the Kaggle link above.
+2. Open the notebook in Google Colab and upload the CSV file.
+3. Run all cells in order (Runtime, then Run all).
